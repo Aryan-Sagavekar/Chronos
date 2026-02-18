@@ -1,0 +1,549 @@
+{
+    "id": "zombie_apocalypse",
+    "title": "Day Zero",
+    "description": "A zombie outbreak has swept through your suburban neighborhood. You have until nightfall to fortify your home and gather supplies. Every second counts.",
+    "introText": "You wake to the sound of distant screams and shattering glass. The radio crackles with emergency broadcasts — the dead are rising. You have roughly 5 hours before sundown. Your house is your only refuge, but it's woefully unprepared.\n\nSearch the neighborhood for supplies. Barricade the doors. Find food, water, and weapons. Actions take time, and you can only carry so much.\n\nGood luck, survivor.",
+    "difficulty": "Medium",
+    "timeLimitSeconds": 18000,
+    "startLocationId": "living_room",
+    "thumbnailPath": "assets/images/locations/living_room.png",
+    "locations": [
+        {
+            "id": "living_room",
+            "name": "Living Room",
+            "description": "Your home's living room. The front door rattles ominously. The TV shows nothing but static.",
+            "imagePath": "assets/images/locations/living_room.png",
+            "connections": [
+                {
+                    "targetId": "kitchen",
+                    "travelTimeMinutes": 0
+                },
+                {
+                    "targetId": "garage",
+                    "travelTimeMinutes": 0
+                },
+                {
+                    "targetId": "front_yard",
+                    "travelTimeMinutes": 1
+                }
+            ],
+            "items": [
+                {
+                    "id": "flashlight",
+                    "name": "Flashlight",
+                    "description": "A heavy-duty flashlight. Essential for navigating dark areas after sundown.",
+                    "imagePath": "assets/images/items/flashlight.png",
+                    "weight": 0.5,
+                    "isRequired": true
+                },
+                {
+                    "id": "radio",
+                    "name": "Emergency Radio",
+                    "description": "A hand-crank emergency radio. Stay informed about rescue operations.",
+                    "imagePath": "assets/images/items/radio.png",
+                    "weight": 1.5,
+                    "isRequired": true
+                }
+            ],
+            "interactions": [
+                {
+                    "id": "barricade_front_door",
+                    "description": "Barricade the front door to prevent entry.",
+                    "requiredItemIds": [
+                        "hammer_nails"
+                    ],
+                    "consumedItemIds": [
+                        "wooden_planks"
+                    ],
+                    "timeCostMinutes": 30,
+                    "completionMessage": "You hammer the planks over the front door. It won't hold forever, but it buys you time.",
+                    "resultingStateId": "front_door_secured"
+                }
+            ],
+            "clickableRegions": [
+                {
+                    "id": "cr_flashlight",
+                    "x": 0.15,
+                    "y": 0.55,
+                    "width": 0.12,
+                    "height": 0.10,
+                    "action": "pickup",
+                    "targetId": "flashlight",
+                    "hint": "Something glints on the shelf"
+                },
+                {
+                    "id": "cr_radio",
+                    "x": 0.70,
+                    "y": 0.35,
+                    "width": 0.12,
+                    "height": 0.10,
+                    "action": "pickup",
+                    "targetId": "radio",
+                    "hint": "A radio sits on the side table"
+                },
+                {
+                    "id": "cr_to_kitchen",
+                    "x": 0.85,
+                    "y": 0.40,
+                    "width": 0.14,
+                    "height": 0.30,
+                    "action": "navigate",
+                    "targetId": "kitchen",
+                    "hint": "Kitchen doorway"
+                },
+                {
+                    "id": "cr_to_garage",
+                    "x": 0.0,
+                    "y": 0.30,
+                    "width": 0.10,
+                    "height": 0.40,
+                    "action": "navigate",
+                    "targetId": "garage",
+                    "hint": "Door to garage"
+                },
+                {
+                    "id": "cr_to_front_yard",
+                    "x": 0.40,
+                    "y": 0.10,
+                    "width": 0.20,
+                    "height": 0.25,
+                    "action": "navigate",
+                    "targetId": "front_yard",
+                    "hint": "Front door (careful out there)"
+                },
+                {
+                    "id": "cr_barricade_door",
+                    "x": 0.40,
+                    "y": 0.10,
+                    "width": 0.20,
+                    "height": 0.25,
+                    "action": "interact",
+                    "targetId": "front_door",
+                    "interactionId": "barricade_front_door",
+                    "hint": "Barricade the door",
+                    "inspectText": "The door is flimsy. You need to reinforce it."
+                }
+            ]
+        },
+        {
+            "id": "kitchen",
+            "name": "Kitchen",
+            "description": "The kitchen is a mess. Cabinets are half-open, but there might be useful supplies here.",
+            "imagePath": "assets/images/locations/kitchen.png",
+            "connections": [
+                {
+                    "targetId": "living_room",
+                    "travelTimeMinutes": 0
+                }
+            ],
+            "items": [
+                {
+                    "id": "canned_food",
+                    "name": "Canned Food",
+                    "description": "Several cans of beans and soup. Enough to last a few days if rationed.",
+                    "imagePath": "assets/images/items/canned_food.png",
+                    "weight": 2.0,
+                    "isRequired": true
+                },
+                {
+                    "id": "water_bottles",
+                    "name": "Water Bottles",
+                    "description": "A pack of bottled water. Hydration is survival.",
+                    "imagePath": "assets/images/items/water_bottles.png",
+                    "weight": 3.0,
+                    "isRequired": true
+                },
+                {
+                    "id": "kitchen_knife",
+                    "name": "Kitchen Knife",
+                    "description": "A large chef's knife. Not ideal, but better than nothing.",
+                    "imagePath": "assets/images/items/kitchen_knife.png",
+                    "weight": 0.5,
+                    "isRequired": false
+                }
+            ],
+            "clickableRegions": [
+                {
+                    "id": "cr_canned_food",
+                    "x": 0.30,
+                    "y": 0.25,
+                    "width": 0.15,
+                    "height": 0.12,
+                    "action": "pickup",
+                    "targetId": "canned_food",
+                    "hint": "Cans in the upper cabinet"
+                },
+                {
+                    "id": "cr_water",
+                    "x": 0.55,
+                    "y": 0.60,
+                    "width": 0.14,
+                    "height": 0.12,
+                    "action": "pickup",
+                    "targetId": "water_bottles",
+                    "hint": "Water pack under the counter"
+                },
+                {
+                    "id": "cr_knife",
+                    "x": 0.75,
+                    "y": 0.45,
+                    "width": 0.10,
+                    "height": 0.10,
+                    "action": "pickup",
+                    "targetId": "kitchen_knife",
+                    "hint": "A knife on the cutting board"
+                },
+                {
+                    "id": "cr_back_living",
+                    "x": 0.0,
+                    "y": 0.30,
+                    "width": 0.10,
+                    "height": 0.40,
+                    "action": "navigate",
+                    "targetId": "living_room",
+                    "hint": "Back to living room"
+                }
+            ]
+        },
+        {
+            "id": "garage",
+            "name": "Garage",
+            "description": "A cluttered garage. Tools and old equipment are scattered everywhere.",
+            "imagePath": "assets/images/locations/garage.png",
+            "connections": [
+                {
+                    "targetId": "living_room",
+                    "travelTimeMinutes": 0
+                }
+            ],
+            "items": [
+                {
+                    "id": "hammer_nails",
+                    "name": "Hammer & Nails",
+                    "description": "Essential for barricading windows and doors.",
+                    "imagePath": "assets/images/items/hammer_nails.png",
+                    "weight": 1.2,
+                    "isRequired": true
+                },
+                {
+                    "id": "wooden_planks",
+                    "name": "Wooden Planks",
+                    "description": "Sturdy planks that can reinforce doors and windows.",
+                    "imagePath": "assets/images/items/wooden_planks.png",
+                    "weight": 5.0,
+                    "isRequired": true
+                },
+                {
+                    "id": "duct_tape",
+                    "name": "Duct Tape",
+                    "description": "The universal fixer. Useful for quick sealing.",
+                    "imagePath": "assets/images/items/duct_tape.png",
+                    "weight": 0.3,
+                    "isRequired": false
+                }
+            ],
+            "interactions": [
+                {
+                    "id": "reinforce_window",
+                    "description": "Reinforce the garage window.",
+                    "requiredItemIds": [
+                        "hammer_nails",
+                        "duct_tape"
+                    ],
+                    "consumedItemIds": [
+                        "wooden_planks"
+                    ],
+                    "timeCostMinutes": 25,
+                    "completionMessage": "You tape up the cracks and nail planks over the window.",
+                    "resultingStateId": "garage_window_secured"
+                }
+            ],
+            "clickableRegions": [
+                {
+                    "id": "cr_hammer",
+                    "x": 0.20,
+                    "y": 0.50,
+                    "width": 0.12,
+                    "height": 0.12,
+                    "action": "pickup",
+                    "targetId": "hammer_nails",
+                    "hint": "Toolbox on the workbench"
+                },
+                {
+                    "id": "cr_planks",
+                    "x": 0.60,
+                    "y": 0.55,
+                    "width": 0.18,
+                    "height": 0.15,
+                    "action": "pickup",
+                    "targetId": "wooden_planks",
+                    "hint": "Planks leaning against the wall"
+                },
+                {
+                    "id": "cr_tape",
+                    "x": 0.40,
+                    "y": 0.40,
+                    "width": 0.10,
+                    "height": 0.08,
+                    "action": "pickup",
+                    "targetId": "duct_tape",
+                    "hint": "A roll of tape on the shelf"
+                },
+                {
+                    "id": "cr_back_living2",
+                    "x": 0.85,
+                    "y": 0.30,
+                    "width": 0.14,
+                    "height": 0.40,
+                    "action": "navigate",
+                    "targetId": "living_room",
+                    "hint": "Back inside"
+                },
+                {
+                    "id": "cr_garage_window",
+                    "x": 0.40,
+                    "y": 0.10,
+                    "width": 0.20,
+                    "height": 0.20,
+                    "action": "interact",
+                    "targetId": "garage_window",
+                    "interactionId": "reinforce_window",
+                    "hint": "Reinforce window",
+                    "inspectText": "A weak point. Needs reinforcement."
+                }
+            ]
+        },
+        {
+            "id": "front_yard",
+            "name": "Front Yard",
+            "description": "The front yard is eerily quiet. Smoke rises in the distance. The street leads to the store and neighbor's house.",
+            "imagePath": "assets/images/locations/front_yard.png",
+            "connections": [
+                {
+                    "targetId": "living_room",
+                    "travelTimeMinutes": 1
+                },
+                {
+                    "targetId": "neighbor_house",
+                    "travelTimeMinutes": 5
+                },
+                {
+                    "targetId": "convenience_store",
+                    "travelTimeMinutes": 15
+                }
+            ],
+            "items": [],
+            "clickableRegions": [
+                {
+                    "id": "cr_to_neighbor",
+                    "x": 0.60,
+                    "y": 0.20,
+                    "width": 0.25,
+                    "height": 0.30,
+                    "action": "navigate",
+                    "targetId": "neighbor_house",
+                    "hint": "The neighbor's house (5 mins)"
+                },
+                {
+                    "id": "cr_to_store",
+                    "x": 0.10,
+                    "y": 0.15,
+                    "width": 0.20,
+                    "height": 0.25,
+                    "action": "navigate",
+                    "targetId": "convenience_store",
+                    "hint": "Convenience store (15 mins)"
+                },
+                {
+                    "id": "cr_back_home",
+                    "x": 0.35,
+                    "y": 0.60,
+                    "width": 0.30,
+                    "height": 0.30,
+                    "action": "navigate",
+                    "targetId": "living_room",
+                    "hint": "Back to your house"
+                },
+                {
+                    "id": "cr_inspect_sky",
+                    "x": 0.30,
+                    "y": 0.0,
+                    "width": 0.40,
+                    "height": 0.12,
+                    "action": "inspect",
+                    "targetId": "sky_observation",
+                    "inspectText": "The sun hangs low on the horizon. Roughly 5 hours of daylight remain.",
+                    "hint": "Look at the sky"
+                }
+            ]
+        },
+        {
+            "id": "neighbor_house",
+            "name": "Neighbor's House",
+            "description": "The neighbor's house. The door is ajar. It looks ransacked.",
+            "imagePath": "assets/images/locations/neighbor_house.png",
+            "connections": [
+                {
+                    "targetId": "front_yard",
+                    "travelTimeMinutes": 5
+                }
+            ],
+            "items": [
+                {
+                    "id": "first_aid_kit",
+                    "name": "First Aid Kit",
+                    "description": "A complete first aid kit with bandages, antiseptic, and painkillers.",
+                    "imagePath": "assets/images/items/first_aid_kit.png",
+                    "weight": 1.0,
+                    "isRequired": true
+                },
+                {
+                    "id": "blankets",
+                    "name": "Warm Blankets",
+                    "description": "Thick wool blankets. Nights will be cold without power.",
+                    "imagePath": "assets/images/items/blankets.png",
+                    "weight": 3.0,
+                    "isRequired": true
+                }
+            ],
+            "clickableRegions": [
+                {
+                    "id": "cr_firstaid",
+                    "x": 0.25,
+                    "y": 0.40,
+                    "width": 0.13,
+                    "height": 0.12,
+                    "action": "pickup",
+                    "targetId": "first_aid_kit",
+                    "hint": "A red kit under the bathroom sink"
+                },
+                {
+                    "id": "cr_blankets",
+                    "x": 0.65,
+                    "y": 0.30,
+                    "width": 0.15,
+                    "height": 0.14,
+                    "action": "pickup",
+                    "targetId": "blankets",
+                    "hint": "Blankets in the bedroom closet"
+                },
+                {
+                    "id": "cr_inspect_photo",
+                    "x": 0.45,
+                    "y": 0.25,
+                    "width": 0.10,
+                    "height": 0.10,
+                    "action": "inspect",
+                    "targetId": "family_photo",
+                    "inspectText": "A family photo lies cracked on the floor. The Johnson family. You hope they made it out alive.",
+                    "hint": "A broken picture frame"
+                },
+                {
+                    "id": "cr_back_yard",
+                    "x": 0.0,
+                    "y": 0.40,
+                    "width": 0.10,
+                    "height": 0.35,
+                    "action": "navigate",
+                    "targetId": "front_yard",
+                    "hint": "Back outside"
+                }
+            ]
+        },
+        {
+            "id": "convenience_store",
+            "name": "Convenience Store",
+            "description": "The QuickStop's windows are smashed. Most shelves are empty.",
+            "imagePath": "assets/images/locations/convenience_store.png",
+            "connections": [
+                {
+                    "targetId": "front_yard",
+                    "travelTimeMinutes": 15
+                }
+            ],
+            "items": [
+                {
+                    "id": "batteries",
+                    "name": "Batteries",
+                    "description": "AA and D-cell batteries. Power for your flashlight and radio.",
+                    "imagePath": "assets/images/items/batteries.png",
+                    "weight": 0.5,
+                    "isRequired": true
+                },
+                {
+                    "id": "matches",
+                    "name": "Waterproof Matches",
+                    "description": "A box of waterproof matches. Fire means warmth, light, and cooked food.",
+                    "imagePath": "assets/images/items/matches.png",
+                    "weight": 0.1,
+                    "isRequired": true
+                },
+                {
+                    "id": "candy_bar",
+                    "name": "Candy Bar",
+                    "description": "A forgotten candy bar. Quick energy boost.",
+                    "imagePath": "assets/images/items/candy_bar.png",
+                    "weight": 0.1,
+                    "isRequired": false
+                }
+            ],
+            "clickableRegions": [
+                {
+                    "id": "cr_batteries",
+                    "x": 0.20,
+                    "y": 0.35,
+                    "width": 0.12,
+                    "height": 0.10,
+                    "action": "pickup",
+                    "targetId": "batteries",
+                    "hint": "Behind the counter display"
+                },
+                {
+                    "id": "cr_matches",
+                    "x": 0.55,
+                    "y": 0.50,
+                    "width": 0.12,
+                    "height": 0.10,
+                    "action": "pickup",
+                    "targetId": "matches",
+                    "hint": "On a shelf near camping supplies"
+                },
+                {
+                    "id": "cr_candy",
+                    "x": 0.75,
+                    "y": 0.55,
+                    "width": 0.10,
+                    "height": 0.08,
+                    "action": "pickup",
+                    "targetId": "candy_bar",
+                    "hint": "A lone candy bar on the floor"
+                },
+                {
+                    "id": "cr_back_street",
+                    "x": 0.40,
+                    "y": 0.80,
+                    "width": 0.20,
+                    "height": 0.18,
+                    "action": "navigate",
+                    "targetId": "front_yard",
+                    "hint": "Exit the store"
+                }
+            ]
+        }
+    ],
+    "winCondition": {
+        "requiredInteractionIds": [
+            "barricade_front_door",
+            "reinforce_window"
+        ],
+        "requiredItemIds": [
+            "canned_food",
+            "water_bottles",
+            "radio",
+            "batteries",
+            "first_aid_kit"
+        ],
+        "winThreshold": 1.0,
+        "partialWinThreshold": 0.7
+    }
+}
